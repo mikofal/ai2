@@ -1,0 +1,21 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Text Input Form{% endblock %}
+
+{% block body %}
+<div style="max-width: 600px; margin: 40px auto;">
+    <h2>Wprowadź tekst</h2>
+
+    {{ form_start(form) }}
+    {{ form_widget(form) }}
+    <button type="submit">Wyślij</button>
+    {{ form_end(form) }}
+
+    {% if text is not empty %}
+        <hr>
+        <h2>Submitted Text:</h2>
+        <p>{{ text }}</p>
+        <p>{{ text|raw }}</p>
+    {% endif %}
+</div>
+{% endblock %}
